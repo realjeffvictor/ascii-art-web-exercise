@@ -1,14 +1,13 @@
-package main 
+package main
 
 import (
 	"io"
-	//"fmt"
 	"net/http"
 )
 
 func echoHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		http.Error(w, "405: Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
 	body, err := io.ReadAll(r.Body)
