@@ -1,5 +1,4 @@
 package main
-
 import (
 	"fmt"
 	"strconv"
@@ -8,13 +7,13 @@ import (
 
 func statusHandler(w http.ResponseWriter, r *http.Request) {
 	codeStr := r.URL.Query().Get("code")
-	if codeStr == ""{
+	if codeStr == "" {
 		http.Error(w, "code parameter is required", http.StatusBadRequest)
 		return
 	}
 	code, err := strconv.Atoi(codeStr)
 	if err != nil {
-		http.Error(w, "Code must be a valid interger", http.StatusBadRequest)
+		http.Error(w, "code must be a valid integer", http.StatusBadRequest)
 		return
 	}
 	if code < 100 || code > 599 {
@@ -27,5 +26,5 @@ func statusHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	w.WriteHeader(code)
 
-	fmt.Fprintf(w, "Responding with status %d %s", code, statusText)
-} 
+	fmt.Fprintf(w, "responding with status %d %s", code, statusText)
+}
